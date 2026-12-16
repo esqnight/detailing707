@@ -46,3 +46,17 @@ for(const [tag,end,name] of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi)){
 }
 assert.deepEqual(stack,[]);
 console.log('HTML nesting, section order and three photo controls passed');
+
+const {identifyBrand,chooseBrand}=require('./brands.js');
+for (const name of ['Toyota','BMW','Mercedes-Benz','Audi','Lexus','Volkswagen','Kia','Nissan']){
+ const value=chooseBrand('',name)+'X';
+ assert.equal(identifyBrand(value),name);
+ assert.equal(chooseBrand(value,name),value);
+ assert.equal(chooseBrand(value,''),'');
+ assert.ok(message('film',[],value,'2025').includes(name+' X 2025 года'));
+}
+assert.equal(chooseBrand('Kia Rio','BMW'),'BMW ');
+assert.equal(chooseBrand('Haval F7',''),'Haval F7');
+assert.equal(identifyBrand('bmw X5'),'BMW');
+assert.equal(identifyBrand('Kiano'),'');
+console.log('Brand selection, manual input and message checks passed');

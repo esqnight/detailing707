@@ -1,0 +1,10 @@
+.makes{margin:24px 0 0;min-width:0;border:0;padding:0}
+.makes legend{font-size:.92rem;font-weight:600;margin-bottom:10px;padding:0}
+#brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#brands button{color:#cbd2db;display:flex;flex-direction:column;gap:4px;padding:10px 0 8px;min-height:72px;border:1px solid #ffffff1f;border-radius:10px;background:#080b1059;font-size:.78rem;line-height:1.35}
+#brands svg{width:53px;height:30px;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round}
+#brands button:hover{border-color:#aebac688;color:white;background:#ffffff09}
+#brands button[aria-pressed=true]{color:var(--lime);border-color:var(--lime);background:#c6f64d0e}
+@media(min-width:760px){#request .inputs{align-self:center}}
+@media(max-width:759px){.makes{margin:18px 0 14px}#brands button{min-height:64px;padding:7px 0}}
+@media(min-width:760px) and (max-width:950px){#brands button{font-size:.72rem}}

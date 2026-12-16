@@ -7,6 +7,8 @@
 <meta name="description" content="Выберите зоны оклейки автомобиля антигравийной плёнкой и подготовьте вопрос мастеру студии Detailing 707 в Красноярске.">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script><script defer src="logic.js"></script><script defer src="car.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="brands.css">
+<script defer src="brands.js"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -49,6 +51,7 @@
 <h3>Вопрос мастеру</h3>
 <div id="topic"></div>
 <p>Все поля необязательны. Контакты не нужны.</p>
+<fieldset class="makes"><legend>Марка автомобиля</legend><div id="brands"></div></fieldset>
 </div><div class="inputs"><div class="fields"><label>Марка и модель<input id="make" maxlength="80" placeholder="Toyota Camry"></label>
 <label>Год<input id="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="Укажите четыре цифры" placeholder="2021"></label></div>
 <label>Что важно учесть<textarea rows="2" maxlength="600" id="note" placeholder="Например, часто езжу по трассе"></textarea></label>
@@ -62,7 +65,7 @@
 <div class="eyebrow">Услуги студии</div>
 <h2>Кузов, стёкла и салон</h2>
 <div class="serviceGrid">
-<div class="servicePhoto"><img src="polishing.jpg" width="1536" height="1024" loading="lazy" alt="Полировальный круг на синем капоте">
+<div class="servicePhoto"><img src="finish.jpg" width="1448" height="1086" loading="lazy" alt="Мастер протирает тёмно-синий капот микрофиброй">
 <a class="link" data-vk>Посмотреть работы в ВК</a></div>
 <div id="catalog"></div></div></section>
 <section class="wrap block">
