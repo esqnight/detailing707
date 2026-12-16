@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detailing 707 — детейлинг и защита кузова в Красноярске</title>
+<meta name="description" content="Выберите зоны оклейки автомобиля антигравийной плёнкой и подготовьте вопрос мастеру студии Detailing 707 в Красноярске.">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="logic.js"></script><script defer src="car.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M3 4l5-2 3 6-3 2q2 4 6 6l2-3 6 3-2 5Q6 21 3 4Z"/></symbol>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M8 14V6a1.6 1.6 0 0 1 3.2 0v6-3q3-1 3 2 3-1 3 2 3-1 3 2l-1 7H10l-6-8q0-3 4 0M4 8a6 6 0 1 1 11-2"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l9 3q0 13-9 17Q3 18 3 5Z M8 12l3 3 5-6"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top">DETAILING <b>707</b></a>
+<nav id="nav"><a href="#services">Услуги</a><a href="#pick">Подбор защиты</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" data-phone aria-label="Позвонить в студию"><svg><use href="#call"/></svg><span></span></a>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero"><canvas aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="headline"><div class="place"><svg><use href="#pin"/></svg><span id="location"></span></div>
+<h1>Детейлинг<br>и защита кузова<br><em>в Красноярске</em></h1></div>
+<p class="lead">Выберите на схеме, что хотите защитить. Мастер уточнит детали и рассчитает стоимость для вашей машины.</p>
+<div class="stage">
+<div id="model"><svg id="car" viewBox="-20 -385 940 770" role="img" aria-labelledby="autoTitle"></svg></div>
+<div class="hint"><svg><use href="#hand"/></svg>Нажмите на деталь<span>Выбрано зон <strong id="count" aria-live="polite">0</strong></span></div>
+</div>
+<div class="actions heroActions"><a class="btn primary" href="#pick"><svg><use href="#shield"/></svg>Выбрать зоны оклейки</a><a class="btn" href="#services">Все услуги</a></div>
+</div></section>
+<section class="wrap block" id="pick">
+<h2>Подбор защиты</h2>
+<div class="grid">
+<div class="card">
+<h3>Зоны оклейки</h3>
+<p>Выберите детали для антигравийной плёнки.</p>
+<div class="presets"><button data-set="only">Только фары</button><button data-set="front">Передняя часть</button><button data-set="custom">Свой набор</button></div>
+<div id="parts"></div>
+<div class="summary"><span id="selected" aria-live="polite"></span><button class="link" id="reset">Сбросить</button></div>
+</div>
+<form id="request" class="card">
+<h3>Вопрос мастеру</h3>
+<div id="topic"></div>
+<p>Все поля необязательны. Контакты не нужны.</p>
+<div class="fields"><label>Марка и модель<input id="make" maxlength="80" placeholder="Toyota Camry"></label>
+<label>Год<input id="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="Укажите четыре цифры" placeholder="2021"></label></div>
+<label>Что важно учесть<textarea rows="2" maxlength="600" id="note" placeholder="Например, часто езжу по трассе"></textarea></label>
+<button class="btn primary">Подготовить сообщение</button>
+<div id="result" tabindex="-1" hidden><label>Текст сообщения<textarea id="message" rows="6"></textarea></label>
+<p>Скопируйте текст, откройте сообщество ВК, вставьте его в сообщение и отправьте самостоятельно.</p>
+<div class="actions"><button type="button" class="btn primary" id="copy">Скопировать текст</button><a class="btn" data-vk>Открыть ВКонтакте</a><a class="link" data-phone>Позвонить</a></div><p role="status" id="status"></p></div>
+</form>
+</div></section>
+<section id="services" class="wrap block split"><h2>Услуги</h2><div id="catalog"></div></section>
+<section class="wrap block">
+<h2>Плёнка, полировка или керамика?</h2>
+<div class="guide">
+<article class="card"><div class="sample foil"></div><h3>Плёнка</h3><p>Часто ездите по трассе? Начните с переднего бампера, капота и зеркал. Они первыми встречают камни из-под колёс.</p></article>
+<article class="card"><div class="sample polish"></div><h3>Полировка</h3><p>В свете фонарей видна мелкая паутинка? Мастер оценит состояние лака и подскажет, какие следы можно убрать.</p></article>
+<article class="card"><div class="sample drops"></div><h3>Керамика</h3><p>Хотите, чтобы вода легче скатывалась после мойки? Обсудите керамическое покрытие. От ударов камней оно не защищает.</p></article>
+</div><a class="btn" data-vk>Посмотреть работы в ВК</a>
+</section>
+<section class="wrap block split"><h2>Частые вопросы</h2><div>
+<details><summary>Как выбрать услугу?</summary><p>Опишите, что вас беспокоит или что хотите сохранить. Для подбора защиты оставьте список зон пустым и подготовьте вопрос мастеру.</p></details>
+<details><summary>Можно ли оценить работу по фото?</summary><p>Спросите мастера, достаточно ли снимков для предварительной оценки. Пригодятся общий вид машины и крупный план детали при дневном свете. Для точного расчёта может понадобиться осмотр.</p></details>
+<details><summary>От чего зависит стоимость?</summary><p>Важны модель автомобиля, состояние поверхностей, объём подготовки и материалы. Для оклейки укажите детали, которые хотите защитить.</p></details>
+<details><summary>Как согласовать дату?</summary><p>Позвоните или напишите в ВК. Предложите удобные дни и дождитесь подтверждения мастера. Подготовка текста на сайте не бронирует время.</p></details>
+</div></section>
+</main>
+<footer id="contacts"><div class="wrap block">
+<h2>Контакты</h2><a class="phone" data-phone><svg><use href="#call"/></svg><span></span></a>
+<p id="address" tabindex="-1"></p>
+<div class="actions"><a class="btn primary" id="map">Яндекс Карты</a><button class="btn" id="copyAddress">Скопировать адрес</button><a data-vk class="btn">ВКонтакте</a></div>
+<p role="status" id="addressStatus"></p></div></footer>
+<div class="dock"><a data-phone><svg><use href="#call"/></svg>Позвонить</a><a data-vk>ВКонтакте</a></div>
+</body></html>
+
