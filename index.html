@@ -17,53 +17,74 @@
 </svg>
 <header><div class="wrap bar">
 <a class="brand" href="#top">DETAILING <b>707</b></a>
-<nav id="nav"><a href="#services">Услуги</a><a href="#pick">Подбор защиты</a><a href="#contacts">Контакты</a></nav>
+<nav id="nav"><a href="#services">Услуги</a><a href="#pick">Подбор защиты</a><a href="#photos">Перед визитом</a><a href="#contacts">Контакты</a></nav>
 <a class="phone" data-phone aria-label="Позвонить в студию"><svg><use href="#call"/></svg><span></span></a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
 </div></header>
 <main>
-<section class="hero"><canvas aria-hidden="true"></canvas>
+<section class="hero">
 <div class="wrap intro">
 <div class="headline"><div class="place"><svg><use href="#pin"/></svg><span id="location"></span></div>
 <h1>Детейлинг<br>и защита кузова<br><em>в Красноярске</em></h1></div>
-<p class="lead">Выберите на схеме, что хотите защитить. Мастер уточнит детали и рассчитает стоимость для вашей машины.</p>
-<div class="stage">
+<p class="lead">Защищаем кузов от сколов, убираем мелкие царапины и возвращаем блеск лаку. Подберите зоны оклейки для своей машины.</p>
+<div class="portrait"><img src="bmw.jpg" width="1254" height="1254" alt="Тёмно-синий BMW с номером 707 в свете студийных ламп" fetchpriority="high"></div><div class="actions heroActions"><a class="btn primary" href="#pick"><svg><use href="#shield"/></svg>Выбрать зоны оклейки</a><a class="btn" href="#services">Все услуги</a></div>
+</div></section>
+<section class="wrap block" id="pick">
+<div class="eyebrow">Антигравийная плёнка</div>
+<h2>Что хотите защитить?</h2>
+<div class="selection">
+<div class="plan"><canvas aria-hidden="true"></canvas><div class="stage">
 <div id="model"><svg id="car" viewBox="-20 -385 940 770" role="img" aria-labelledby="autoTitle"></svg></div>
 <div class="hint"><svg><use href="#hand"/></svg>Нажмите на деталь<span>Выбрано зон <strong id="count" aria-live="polite">0</strong></span></div>
 </div>
-<div class="actions heroActions"><a class="btn primary" href="#pick"><svg><use href="#shield"/></svg>Выбрать зоны оклейки</a><a class="btn" href="#services">Все услуги</a></div>
-</div></section>
-<section class="wrap block" id="pick">
-<h2>Подбор защиты</h2>
-<div class="grid">
-<div class="card">
+</div>
+<div class="options">
 <h3>Зоны оклейки</h3>
-<p>Выберите детали для антигравийной плёнки.</p>
+<p>Нажмите на деталь машины или выберите её в списке. Парные детали отмечаются вместе.</p>
 <div class="presets"><button data-set="only">Только фары</button><button data-set="front">Передняя часть</button><button data-set="custom">Свой набор</button></div>
 <div id="parts"></div>
 <div class="summary"><span id="selected" aria-live="polite"></span><button class="link" id="reset">Сбросить</button></div>
 </div>
-<form id="request" class="card">
+</div><form id="request" class="card"><div class="question">
 <h3>Вопрос мастеру</h3>
 <div id="topic"></div>
 <p>Все поля необязательны. Контакты не нужны.</p>
-<div class="fields"><label>Марка и модель<input id="make" maxlength="80" placeholder="Toyota Camry"></label>
+</div><div class="inputs"><div class="fields"><label>Марка и модель<input id="make" maxlength="80" placeholder="Toyota Camry"></label>
 <label>Год<input id="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="Укажите четыре цифры" placeholder="2021"></label></div>
 <label>Что важно учесть<textarea rows="2" maxlength="600" id="note" placeholder="Например, часто езжу по трассе"></textarea></label>
-<button class="btn primary">Подготовить сообщение</button>
+<button class="btn primary">Подготовить сообщение</button></div>
 <div id="result" tabindex="-1" hidden><label>Текст сообщения<textarea id="message" rows="6"></textarea></label>
 <p>Скопируйте текст, откройте сообщество ВК, вставьте его в сообщение и отправьте самостоятельно.</p>
 <div class="actions"><button type="button" class="btn primary" id="copy">Скопировать текст</button><a class="btn" data-vk>Открыть ВКонтакте</a><a class="link" data-phone>Позвонить</a></div><p role="status" id="status"></p></div>
-</form>
-</div></section>
-<section id="services" class="wrap block split"><h2>Услуги</h2><div id="catalog"></div></section>
+</form></section>
+
+<section id="services" class="wrap block">
+<div class="eyebrow">Услуги студии</div>
+<h2>Кузов, стёкла и салон</h2>
+<div class="serviceGrid">
+<div class="servicePhoto"><img src="polishing.jpg" width="1536" height="1024" loading="lazy" alt="Полировальный круг на синем капоте">
+<a class="link" data-vk>Посмотреть работы в ВК</a></div>
+<div id="catalog"></div></div></section>
 <section class="wrap block">
-<h2>Плёнка, полировка или керамика?</h2>
+<h2>Плёнка, полировка<br>или керамика?</h2>
 <div class="guide">
-<article class="card"><div class="sample foil"></div><h3>Плёнка</h3><p>Часто ездите по трассе? Начните с переднего бампера, капота и зеркал. Они первыми встречают камни из-под колёс.</p></article>
-<article class="card"><div class="sample polish"></div><h3>Полировка</h3><p>В свете фонарей видна мелкая паутинка? Мастер оценит состояние лака и подскажет, какие следы можно убрать.</p></article>
-<article class="card"><div class="sample drops"></div><h3>Керамика</h3><p>Хотите, чтобы вода легче скатывалась после мойки? Обсудите керамическое покрытие. От ударов камней оно не защищает.</p></article>
-</div><a class="btn" data-vk>Посмотреть работы в ВК</a>
+<article class="card"><small>Сколы на трассе</small><h3>Плёнка</h3><p>Часто ездите по трассе? Начните с переднего бампера, капота и зеркал. Они первыми встречают камни из-под колёс.</p></article>
+<article class="card"><small>Следы от моек</small><h3>Полировка</h3><p>В свете фонарей видна мелкая паутинка? Мастер оценит состояние лака и подскажет, какие следы можно убрать.</p></article>
+<article class="card"><small>Уход за кузовом</small><h3>Керамика</h3><p>Хотите, чтобы вода легче скатывалась после мойки? Обсудите керамическое покрытие. От ударов камней оно не защищает.</p></article>
+</div>
+</section>
+<section class="wrap block advice" id="photos">
+<div>
+<div class="eyebrow">Перед визитом</div>
+<h2>Что снять <br>для мастера?</h2>
+<p>Если на кузове есть скол или царапина, покажите, где они находятся и как выглядят при разном освещении. Так мастеру будет проще понять, нужен ли осмотр.</p>
+<div class="shots" aria-label="Примеры ракурсов">
+<button data-shot="whole" aria-pressed="true">Общий план</button>
+<button data-shot="panel" aria-pressed="false">Деталь</button>
+<button data-shot="near" aria-pressed="false">Крупно</button></div>
+<p id="tip" aria-live="polite">Отойдите на несколько шагов. Снимите машину со стороны повреждения, чтобы в кадр попали и соседние детали.</p>
+</div>
+<div class="viewfinder" data-view="whole" aria-hidden="true"><img src="bmw.jpg" width="1254" height="1254" loading="lazy" alt=""><i></i></div>
 </section>
 <section class="wrap block split"><h2>Частые вопросы</h2><div>
 <details><summary>Как выбрать услугу?</summary><p>Опишите, что вас беспокоит или что хотите сохранить. Для подбора защиты оставьте список зон пустым и подготовьте вопрос мастеру.</p></details>
@@ -73,10 +94,10 @@
 </div></section>
 </main>
 <footer id="contacts"><div class="wrap block">
-<h2>Контакты</h2><a class="phone" data-phone><svg><use href="#call"/></svg><span></span></a>
+<div class="eyebrow">Detailing 707</div><h2>Заезжайте в студию</h2><a class="phone" data-phone><svg><use href="#call"/></svg><span></span></a>
 <p id="address" tabindex="-1"></p>
 <div class="actions"><a class="btn primary" id="map">Яндекс Карты</a><button class="btn" id="copyAddress">Скопировать адрес</button><a data-vk class="btn">ВКонтакте</a></div>
-<p role="status" id="addressStatus"></p></div></footer>
+<p role="status" id="addressStatus"></p>
+<div class="end"><a class="brand" href="#top">DETAILING <b>707</b></a><a href="#top">Наверх</a></div></div></footer>
 <div class="dock"><a data-phone><svg><use href="#call"/></svg>Позвонить</a><a data-vk>ВКонтакте</a></div>
 </body></html>
-

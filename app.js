@@ -79,6 +79,7 @@ function render(){
 }
 for(const task of new Set(Object.values(services).map(s=>s[0]))){
   const details=document.createElement('details');
+  details.open=task===services.film[0];
   details.innerHTML='<summary>'+task+'</summary>';
   for(const [id,[category,title,info]] of Object.entries(services)){
     if(task!==category) continue;
@@ -120,7 +121,7 @@ async function copyText(field,status){
 $('#copy').onclick=()=>copyText($('#message'),$('#status'));
 $('#copyAddress').onclick=()=>copyText($('#address'),$('#addressStatus'));
 
-const hero=$('.hero'), canvas=$('canvas'), ctx=canvas.getContext('2d');
+const hero=$('.plan'), canvas=$('canvas'), ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function platform(x=0,y=0){
   const rect=$('#model').getBoundingClientRect(),box=hero.getBoundingClientRect();
@@ -166,3 +167,20 @@ all('.guide .card').forEach(card=>{
 
 
 
+
+const cover=$('.portrait');
+$('.hero').addEventListener('pointermove',e=>{
+  if(reduced.matches||e.pointerType!=='mouse')return;
+  const box=cover.getBoundingClientRect();
+  cover.style.setProperty('--beam',Math.max(0,Math.min(100,(e.clientX-box.left)/box.width*100))+'%');
+});
+const tips={
+ whole:$('#tip').textContent,
+ panel:'Покажите деталь целиком, от края до края. Оставьте в кадре фару, ручку или стык панелей, чтобы было понятно, где искать повреждение.',
+ near:'Поднесите камеру ближе и нажмите на экран в точке повреждения для фокусировки. Сделайте ещё один кадр под углом, без вспышки.'
+};
+all('[data-shot]').forEach(button=>button.onclick=()=>{
+  all('[data-shot]').forEach(other=>other.setAttribute('aria-pressed',other===button));
+  $('.viewfinder').dataset.view=button.dataset.shot;
+  $('#tip').textContent=tips[button.dataset.shot];
+});

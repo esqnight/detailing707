@@ -31,7 +31,18 @@ new Function('svg',read('car.js')+';drawCar(svg)')(svg);
 const ids=[...(html+svg.innerHTML).matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(ids.length,new Set(ids).size);
 for(const [,id] of (html+app+svg.innerHTML).matchAll(/(?:href="|\$\('|url\()#([\w-]+)/g))assert.ok(ids.includes(id),id);
-for(const [,file] of (html+css).matchAll(/(?:href="|src="|url\()([\w./-]+\.(?:css|js|ttf))/g))assert.ok(fs.statSync(__dirname+'/'+file).size>0);
+for(const [,file] of (html+css).matchAll(/(?:href="|src="|url\()([\w./-]+\.(?:css|js|ttf|jpg))/g))assert.ok(fs.statSync(__dirname+'/'+file).size>0);
 assert.equal(css.split('{').length,css.split('}').length);
 assert.equal((svg.innerHTML.match(/class="panel /g)||[]).length,8);
 console.log('32 selections, service isolation, reset, messages, anchors, assets and SVG passed');
+
+assert.ok(html.indexOf('id="pick"')<html.indexOf('id="model"'));
+assert.equal((html.match(/data-shot="/g)||[]).length,3);
+const stack=[];
+for(const [tag,end,name] of html.matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^>]*>/gi)){
+ if(tag.endsWith('/>')||['meta','link','input','br','img'].includes(name))continue;
+ if(end)assert.equal(stack.pop(),name);
+ else stack.push(name);
+}
+assert.deepEqual(stack,[]);
+console.log('HTML nesting, section order and three photo controls passed');
